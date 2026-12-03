@@ -5,6 +5,15 @@ Not on crates.io; pin a commit (README, "Using it").
 
 ## Unreleased
 
+### The repin and the named gate (2026-12-02)
+
+- The base board is pcengine-rust `d37a0fb` (its repin to pcengine-python `62d878c` and
+  huc6280-rust `4e6747d`; no `src` change); the reference is pcenginecd-python `0b55419` on
+  pcengine-python `2a3768f`, huc6280-python `03d1247`, 6502-python `58d6d32` (no `src` change).
+- `scripts/ladder.sh`: check.sh, tests, the lockstep of all 56 cases (the discs one at a time),
+  the switches, the save states; `--faults` adds the seeded faults. 56 of 56, 5 of 5, 68 caught,
+  0 missed ([docs/status.md](docs/status.md)).
+
 ### Pinned by git revision (2026-11-20)
 
 - **Base board: pcengine-rust `8f672f0` by git revision**, not a path to a sibling clone

@@ -32,6 +32,12 @@ Written by Claude Fable 5.2 (Anthropic) for alewman, and prepared for publicatio
 
 ## Status
 
+**2026-12-02: repinned to pcengine-rust `d37a0fb` and pcenginecd-python `0b55419`** (no `src`
+change in either), with the named gate `scripts/ladder.sh`: lockstep **56 of 56 identical** (the
+six discs included), every switch changes the trace, save states 5 of 5, seeded faults 68 caught,
+0 missed, 122 tests; [docs/status.md](docs/status.md) has the run. The paragraphs below are
+earlier runs.
+
 **2026-11-19, later: on the clean base board.** pcengine-rust `37f17ba` (its clean rewrite and the
 early display start crop) and huc6280-rust `e1d24a3`, by git pin since 2026-11-20 (pcengine-rust
 `8f672f0`: that code plus its own git pin of the core; by path from sibling clones before); the gate's reference is pcenginecd-python `5c06d1b` (the same add-on code as
@@ -284,6 +290,7 @@ appended.
 
 | What it was built and proven against | Version |
 | --- | --- |
+| Since 2026-12-02 ([docs/status.md](docs/status.md)) | pcenginecd-python `0b55419`, pcengine-python `2a3768f`, huc6280-python `03d1247`, 6502-python `58d6d32`; pcengine-rust `d37a0fb`, huc6280-rust `4e6747d`: the same code as the rows below |
 | pcenginecd-python (the reference) | `5c06d1b` (`scripts/fetch_reference.sh`; on GitHub since 2026-11-20; the add-on code of `4abb3f5`, repinned to the clean base board); 0.2.0 was proven against `v0.2.0`, `255875f`, 0.1.0 against `v0.1.0`, `5fec99e` |
 | pcengine-python (what the reference runs on) | `03ac699` (0.2.0: `v0.2.0`, `4c32f26`) |
 | huc6280-python, 6502-python (its core and frame) | `6ce348e` (0.2.0: `v0.4.0`, `265df88`), `2146eba` |
