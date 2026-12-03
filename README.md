@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # pcenginecd-rust
 
+> **Lineage:** pcenginecd-python → **pcenginecd-rust** (on pcengine-rust) → play-pce ·
+> fixes start in pcenginecd-python and flow down by merges ·
+> [family charter](https://github.com/alewman/emulator-lineage/blob/main/docs/charter.md)
+
 A Rust PC Engine **CD-ROM² / Super CD-ROM² / Arcade Card**, transcribed from
 [pcenginecd-python](https://github.com/alewman/pcenginecd-python) at `4abb3f5` (`v0.2.0` and the clean
 rewrite of its drive's bus) and proven equivalent to it: every CPU bus cycle (physical address, value, kind, master clock), every frame's
