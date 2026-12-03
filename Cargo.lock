@@ -94,7 +94,7 @@ dependencies = [
 [[package]]
 name = "huc6280-rust"
 version = "0.2.0"
-source = "git+https://github.com/alewman/huc6280-rust?rev=1bb840db54a4ccae823a5109e3e98e4d2bb8023c#1bb840db54a4ccae823a5109e3e98e4d2bb8023c"
+source = "git+https://github.com/alewman/huc6280-rust?rev=4e6747d668a73ad8210dd7f71118ee84aa0795a1#4e6747d668a73ad8210dd7f71118ee84aa0795a1"
 dependencies = [
  "serde",
  "serde_json",
@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "pcengine-rust"
 version = "0.2.0"
-source = "git+https://github.com/alewman/pcengine-rust?rev=655c479da5241b409b1b6237a6ff89b91570cee5#655c479da5241b409b1b6237a6ff89b91570cee5"
+source = "git+https://github.com/alewman/pcengine-rust?rev=d37a0fb8a0ef842cac69a70dcb34500c0c85429a#d37a0fb8a0ef842cac69a70dcb34500c0c85429a"
 dependencies = [
  "bincode",
  "flate2",

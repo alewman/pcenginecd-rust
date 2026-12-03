@@ -4,6 +4,9 @@
 # its drive's bus 4abb3f5 and the repin to the clean base board), the base board it pins
 # (pcengine-python 03ac699: its clean rewrite and the early display start crop), the core
 # (huc6280-python 6ce348e, its clean rewrite) and the frame the core pins (6502-python 2146eba).
+# Since 2026-12-02: pcenginecd-python 0b55419 (54b3446 with a script path and the repin of
+# pcengine-python to 2a3768f) and the frame it pins (pcengine-python 2a3768f, huc6280-python
+# 03d1247, 6502-python 58d6d32): the same src/ trees as above.
 # All four are on GitHub (the first three since 2026-11-20). No venv and nothing installed (so no stale install of the same version number can
 # shadow a checkout):
 # the gate runs PyPy with PYTHONPATH over the four src/ directories (scripts/pcecd_trace.py).
@@ -23,7 +26,7 @@ fetch() { # name pin commit source
     [ "$(git -C "$dest" rev-parse HEAD)" = "$3" ] || { echo "$1: not at $3" >&2; exit 1; }
     echo "$1 $2 ($(git -C "$dest" rev-parse --short HEAD)) in $dest"
 }
-fetch pcenginecd-python 54b3446 54b34466c1fe599f93058d0cfa201060b7a1bb79 "${PCENGINECD_PYTHON:-https://github.com/alewman/pcenginecd-python}"
-fetch pcengine-python 647de63 647de63f60ce7a6a74f584c4e37673c2ba1505ba "${PCENGINE_PYTHON:-https://github.com/alewman/pcengine-python}"
-fetch huc6280-python 5cff9e8 5cff9e8afa68cf3e0b8507ddfd84c8a36f4b2c21 "${HUC6280_PYTHON:-https://github.com/alewman/huc6280-python}"
+fetch pcenginecd-python 0b55419 0b5541936cf244eeb740122bf8fec38b89413b58 "${PCENGINECD_PYTHON:-https://github.com/alewman/pcenginecd-python}"
+fetch pcengine-python 2a3768f 2a3768f02ca0f2d467a5e095844f0421a3903d0a "${PCENGINE_PYTHON:-https://github.com/alewman/pcengine-python}"
+fetch huc6280-python 03d1247 03d1247660aeb50086240abd88ee2cb4b90f5d4e "${HUC6280_PYTHON:-https://github.com/alewman/huc6280-python}"
 fetch 6502-python 58d6d32 58d6d32d2cea5749134885be0c6eff7eed29cb41 "${SIXFIVEOHTWO_PYTHON:-https://github.com/alewman/6502-python}"  # 2146eba after the history rewrite of 2026-11-21 (same tree)
