@@ -22,7 +22,9 @@ name = "pcenginecd_rust"
 #   cargo build --config 'patch."https://github.com/alewman/pcengine-rust".pcengine-rust.path="../pcengine-rust"'
 # Since 2026-12-02 d37a0fb: 655c479 (its history reset of 2026-11-21, 8f672f0's board) repinned to
 # pcengine-python 62d878c and huc6280-rust 4e6747d, with its scripts/ladder.sh; no src change.
-pcengine_rust = { package = "pcengine-rust", git = "https://github.com/alewman/pcengine-rust", rev = "d37a0fb8a0ef842cac69a70dcb34500c0c85429a" }
+# Since 2026-12-04 81a742b: 8cd7a58, socket 5's PortDevice::next_due (pcengine-python 7b17f76), and
+# its ladder record; the reference pcengine-python 4fd534c.
+pcengine_rust = { package = "pcengine-rust", git = "https://github.com/alewman/pcengine-rust", rev = "81a742b2c9a7238fb73cf86e83e3fd3101f220f2" }
 # Save states (the base board's DeviceState) and the disc's identity in them.
 serde = { version = "1", features = ["derive"] }
 bincode = "1.3"

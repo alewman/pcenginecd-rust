@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "pcengine-rust"
 version = "0.2.0"
-source = "git+https://github.com/alewman/pcengine-rust?rev=d37a0fb8a0ef842cac69a70dcb34500c0c85429a#d37a0fb8a0ef842cac69a70dcb34500c0c85429a"
+source = "git+https://github.com/alewman/pcengine-rust?rev=81a742b2c9a7238fb73cf86e83e3fd3101f220f2#81a742b2c9a7238fb73cf86e83e3fd3101f220f2"
 dependencies = [
  "bincode",
  "flate2",

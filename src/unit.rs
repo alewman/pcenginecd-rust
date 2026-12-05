@@ -4,8 +4,9 @@
 //!
 //! It plugs into the base board's socket 2 (`PortDevice`): `claims()` lists the pages, every
 //! access carries its master-clock time, `catch_up(mclk)` runs the drive up to it (the board
-//! calls it at every advance, base issue 0002; a register access also brings the drive's clock
-//! to its own time), `present` pulls the I/O port's bit 7 low, and IRQ2 is the board's wired-OR
+//! calls it at the advances `next_due`, the unit's soonest event, asks for, and before every
+//! access; base issue 0002 and socket 5; a register access also brings the drive's clock to its
+//! own time), `present` pulls the I/O port's bit 7 low, and IRQ2 is the board's wired-OR
 //! line with this unit's own bit, "cd".
 //!
 //! Registers [hw: pcetech 8 for the names; the bit-level behaviour is emulator-derived, tier 5,
@@ -57,7 +58,7 @@ use std::any::Any;
 use std::rc::Rc;
 
 use pcengine_rust::sockets::{
-    AudioSource, BoardPins, DeviceState, PageHandler, PortDevice, ResetKind,
+    AudioSource, BoardPins, DeviceState, PageHandler, PortDevice, ResetKind, NEVER,
 };
 use serde::{Deserialize, Serialize};
 
@@ -243,7 +244,8 @@ impl CdUnit {
             .min()
     }
 
-    /// The reference's `catch_up`: the board's call, at every advance: do whatever falls due.
+    /// The reference's `catch_up`: the board's call, at the advances `next_due` asks for (or
+    /// every advance): do whatever falls due.
     /// While nothing is due the drive's clock is left where it is (a cheap early-out);
     /// `run_now` brings it to the present before a register access.
     fn run_if_due(&mut self, mclk: i64, pins: &mut BoardPins) {
@@ -478,6 +480,21 @@ impl PortDevice for CdUnit {
 
     fn catch_up(&mut self, mclk: i64, pins: &mut BoardPins) {
         self.run_if_due(mclk, pins);
+    }
+
+    /// Socket 5: the soonest of the unit's own events, the one `catch_up` waits for: the
+    /// drive's (SCSI phase steps, the auto-ACK's fall, the next sector, the CD-DA player's seek
+    /// and end), the ADPCM unit's (RAM read and write, the next sample, which sets the half and
+    /// end flags) and the CD-to-ADPCM DMA's next byte. Every IRQ2 change the unit makes
+    /// without a register access is one of these. The fader has no event: its gain is computed
+    /// at each sample's time.
+    ///
+    /// With none scheduled, `catch_up` would only move the drive's clocks forward (`run` with
+    /// nothing due), which `run_now` does before every register access and the CD-DA player's
+    /// own `take_samples` before every sample, so nothing is due before the CPU next touches
+    /// the unit (`NEVER`). `next_event` is refreshed after everything that schedules.
+    fn next_due(&self) -> Option<i64> {
+        Some(self.next_event.unwrap_or(NEVER))
     }
 
     fn reset(&mut self, kind: ResetKind, pins: &mut BoardPins) {

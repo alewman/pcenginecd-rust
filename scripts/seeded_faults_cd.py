@@ -32,6 +32,31 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # name: (file, exact text, replacement, what it changes)
 FAULTS = {
+    # socket 5, next_due (pcengine-python 7b17f76, pcenginecd-python a5ebf53)
+    "next-due-a-cycle-late": (
+        "unit.rs",
+        "        Some(self.next_event.unwrap_or(NEVER))\n",
+        "        Some(self.next_event.map_or(NEVER, |at| at + 12))\n",
+        "the unit names its soonest event one CPU cycle late, so the board catches it up a cycle after it",
+    ),
+    "next-due-leaves-out-adpcm": (
+        "unit.rs",
+        "        Some(self.next_event.unwrap_or(NEVER))\n",
+        "        Some([self.bus.next_event(), self.dma_at].into_iter().flatten().min().unwrap_or(NEVER))\n",
+        "the ADPCM unit's events (RAM access, samples, the half and end flags) are left out of next_due",
+    ),
+    "next-due-leaves-out-the-drive": (
+        "unit.rs",
+        "        Some(self.next_event.unwrap_or(NEVER))\n",
+        "        Some([self.dma_at, self.adpcm.next_event()].into_iter().flatten().min().unwrap_or(NEVER))\n",
+        "the drive's events (SCSI phases, sectors, the CD-DA player) are left out of next_due",
+    ),
+    "next-due-leaves-out-the-dma": (
+        "unit.rs",
+        "        Some(self.next_event.unwrap_or(NEVER))\n",
+        "        Some([self.bus.next_event(), self.adpcm.next_event()].into_iter().flatten().min().unwrap_or(NEVER))\n",
+        "the CD-to-ADPCM DMA's next byte is left out of next_due",
+    ),
     # the reference's issue 0001 (pcenginecd-python 0.2.0)
     "register-access-runs-only-when-due": (
         "unit.rs",
@@ -553,7 +578,8 @@ def main() -> int:
         if caught is None:
             unit_tests = ["--test", "disc", "--test", "scsi", "--test", "cdda", "--test", "adpcm",
                           "--test", "arcade", "--test", "unit", "--test", "board",
-                          "--test", "issue0001", "--test", "reference_notes"]  # fmt: skip
+                          "--test", "issue0001", "--test", "reference_notes",
+                          "--test", "next_due"]  # fmt: skip
             first = tests(unit_tests)
             if first is not None:
                 caught = f"rung 1 (`{first}`)"
