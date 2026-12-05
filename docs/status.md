@@ -12,6 +12,46 @@ the reference (`scripts/fetch_reference.sh`), a checkout of pcengine-rust at the
 `Cargo.toml` names, `SYSCARD` (the System Card image), `LIBCD` (the directory of the discs' CHDs)
 and `chdman`.
 
+## 2026-12-04: socket 5's `next_due`, repinned to pcengine-rust `81a742b` and pcenginecd-python `ee2fa66`
+
+**The base board** moved from pcengine-rust `d37a0fb` to `81a742b` (`8cd7a58`: socket 5's
+`PortDevice::next_due`, transcribed from pcengine-python `7b17f76`; the board catches a port
+device up at the first advance that reaches its answer, before an access to its pages and before
+a reset; `None`, the default, keeps every cycle). **The reference** moved from pcenginecd-python
+`0b55419` to `ee2fa66` (`a5ebf53`: `CdUnit.next_due`, the unit's soonest event, `NEVER` when none)
+on pcengine-python `4fd534c`; huc6280-python `03d1247` and 6502-python `58d6d32` as before.
+`188ec73` transcribes `CdUnit::next_due` and the reference's test (`tests/next_due.rs`: a
+scripted drive, DMA, ADPCM and CD-DA session through the board, honoured against the unit
+wrapped to answer `None`), with four seeded faults. Until the new commits are on GitHub, cargo
+and `scripts/fetch_reference.sh` take them from the sibling clones
+(`../pcengine-rust/scratch/local-github.env`; `PCENGINECD_PYTHON` and `PCENGINE_PYTHON` set to
+the local clones).
+
+**The reference cache** was rebuilt in a fresh `external/refcache` (in a worktree; the 2026-12-02
+cache stays in the main checkout). All 56 new traces, the six discs included, are byte-identical
+to the 2026-12-02 ones: the reference with the unit's answer honoured gives the traces the
+every-cycle reference gave. (The discs' CHDs were made again with chdman 0.285 from the Redump
+images; their traces being identical says they hold the same data.)
+
+`source ../pcengine-rust/scratch/local-github.env; SYSCARD=... LIBCD=... JOBS=8 nice taskset -c
+0-19,21-31 scripts/ladder.sh --faults` (the Super CD-ROM² System v3.0 card, SHA-1
+`79f5ff55…bd1f56a2c`; rustc 1.93.1, the reference on PyPy 7.3.20), 2026-12-04, at `188ec73`, log
+`external/logs/ladder-2026-12-04.log` (not committed; the first run's, which missed one fault, is
+`ladder-2026-12-04-first.log`):
+
+| Step | Result |
+| --- | --- |
+| fmt, clippy `-D warnings`, the wasm32 library | clean, built |
+| `cargo test --release` (rung 1) | 124 tests pass |
+| 2-4 | 50 of 50 cases identical |
+| 5 | 6 of 6 discs identical (3,000 frames each, audio included) |
+| 3 | 48 cases checked; every switch changes the trace |
+| 6 | `tests/state.rs` 10 pass; 5 of 5 runs: a loaded run continues the same, run-ahead equal |
+| 7 | 72 caught, 0 missed ([seeded-faults.md](seeded-faults.md)) |
+
+Ladder passed (exit 0). In all **56 of 56 cases identical**. Execution fidelity only: nothing ran
+on a real console.
+
 ## 2026-12-02: repinned to pcengine-rust `d37a0fb` and pcenginecd-python `0b55419`
 
 **The base board** moved from pcengine-rust `655c479` to `d37a0fb` (its repin to

@@ -11,6 +11,10 @@ full gate run.
 
 | Fault | Module | What it changes | Caught by |
 | --- | --- | --- | --- |
+| `next-due-a-cycle-late` | `unit.rs` | the unit names its soonest event one CPU cycle late, so the board catches it up a cycle after it (socket 5, 2026-12-04) | rung 2 (`probe-base`) |
+| `next-due-leaves-out-adpcm` | `unit.rs` | the ADPCM unit's events are left out of `next_due` | rung 2 (`probe-base`) |
+| `next-due-leaves-out-the-drive` | `unit.rs` | the drive's events (SCSI phases, sectors, the CD-DA player) are left out of `next_due` | rung 2 (`probe-base`) |
+| `next-due-leaves-out-the-dma` | `unit.rs` | the CD-to-ADPCM DMA's next byte is left out of `next_due` | rung 1 (`a_run_with_next_due_honoured_is_identical_to_one_caught_up_every_cycle`); no lockstep case sees it (the DMA's bytes still go at their own times when the next other event catches the unit up) |
 | `register-access-runs-only-when-due` | `unit.rs` | a register read leaves the drive's clock at the last event while another waits (0.1.0) | rung 1 (`a_register_access_brings_the_drive_clock_to_its_own_time`) |
 | `register-write-runs-only-when-due` | `unit.rs` | a register write (a SEL) leaves the drive's clock at the last event (0.1.0) | rung 2 (`probe-base`) |
 | `memory-access-runs-the-drive` | `unit.rs` | a CD RAM read runs the drive first | rung 1 (`memory_accesses_do_not_run_the_drive`) |
@@ -79,6 +83,11 @@ full gate run.
 | `card-forgets-its-ram` | `syscard.rs` | a loaded state keeps the Super System Card RAM of the machine it is loaded into | rung 6 (`the_unit_the_adpcm_ram_and_the_arcade_card_come_back`) |
 | `switches-not-handed-to-the-bus` | `board.rs` | the builder leaves the drive's timings at their defaults whatever it is given | rung 3 (`sw-scsi.SEL_TO_COMMAND_PHASE`) |
 | `arcade-card-always-fitted` | `board.rs` | every machine has an Arcade Card | rung 3 (`probe-plain`) |
+
+**72 caught, 0 missed** (2026-12-04, at `188ec73`, against the cache rebuilt from pcenginecd-python
+`ee2fa66`): the 68 below by the same checks, and the four `next_due` faults above. The first run
+of the day missed `next-due-leaves-out-the-dma`: the seeder's unit-test list did not yet include
+`tests/next_due.rs`, the one check that sees it; with it added, the second run caught all 72.
 
 **68 caught, 0 missed** (2026-11-19, against the cache rebuilt from pcenginecd-python `4abb3f5`, the
 clean rewrite of the drive's bus; [restart.md](restart.md)): 47 by rung 2, 10 by rung 1, 8 by rung 3,

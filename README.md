@@ -36,6 +36,12 @@ Written by Claude Fable 5.2 (Anthropic) for alewman, and prepared for publicatio
 
 ## Status
 
+**2026-12-04: socket 5's `next_due`** (pcengine-rust `81a742b`, pcenginecd-python `ee2fa66` on
+pcengine-python `4fd534c`): the CD unit answers its soonest event and the board leaves it alone
+until then; lockstep **56 of 56 identical**, every reference trace byte-identical to the one the
+every-cycle reference made on 2026-12-02, save states 5 of 5, seeded faults 72 caught, 0 missed,
+124 tests; [docs/status.md](docs/status.md) has the run.
+
 **2026-12-02: repinned to pcengine-rust `d37a0fb` and pcenginecd-python `0b55419`** (no `src`
 change in either), with the named gate `scripts/ladder.sh`: lockstep **56 of 56 identical** (the
 six discs included), every switch changes the trace, save states 5 of 5, seeded faults 68 caught,
@@ -294,7 +300,8 @@ appended.
 
 | What it was built and proven against | Version |
 | --- | --- |
-| Since 2026-12-02 ([docs/status.md](docs/status.md)) | pcenginecd-python `0b55419`, pcengine-python `2a3768f`, huc6280-python `03d1247`, 6502-python `58d6d32`; pcengine-rust `d37a0fb`, huc6280-rust `4e6747d`: the same code as the rows below |
+| Since 2026-12-04 ([docs/status.md](docs/status.md)) | pcenginecd-python `ee2fa66`, pcengine-python `4fd534c` (socket 5's `next_due`); pcengine-rust `81a742b`; huc6280 and 6502 as below |
+| 2026-12-02 | pcenginecd-python `0b55419`, pcengine-python `2a3768f`, huc6280-python `03d1247`, 6502-python `58d6d32`; pcengine-rust `d37a0fb`, huc6280-rust `4e6747d`: the same code as the rows below |
 | pcenginecd-python (the reference) | `5c06d1b` (`scripts/fetch_reference.sh`; on GitHub since 2026-11-20; the add-on code of `4abb3f5`, repinned to the clean base board); 0.2.0 was proven against `v0.2.0`, `255875f`, 0.1.0 against `v0.1.0`, `5fec99e` |
 | pcengine-python (what the reference runs on) | `03ac699` (0.2.0: `v0.2.0`, `4c32f26`) |
 | huc6280-python, 6502-python (its core and frame) | `6ce348e` (0.2.0: `v0.4.0`, `265df88`), `2146eba` |
