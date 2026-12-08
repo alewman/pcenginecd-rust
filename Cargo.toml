@@ -24,7 +24,7 @@ name = "pcenginecd_rust"
 # pcengine-python 62d878c and huc6280-rust 4e6747d, with its scripts/ladder.sh; no src change.
 # Since 2026-12-04 81a742b: 8cd7a58, socket 5's PortDevice::next_due (pcengine-python 7b17f76), and
 # its ladder record; the reference pcengine-python 4fd534c.
-pcengine_rust = { package = "pcengine-rust", git = "https://github.com/alewman/pcengine-rust", rev = "81a742b2c9a7238fb73cf86e83e3fd3101f220f2" }
+pcengine_rust = { package = "pcengine-rust", git = "https://github.com/alewman/pcengine-rust", rev = "2dc5e949ac9256877863b71e2955694b96d85f3c" }  # 2dc5e94 (2026-12-07): the VDC in its own crate, huc6270-rust c9370fc; over 81a742b
 # Save states (the base board's DeviceState) and the disc's identity in them.
 serde = { version = "1", features = ["derive"] }
 bincode = "1.3"

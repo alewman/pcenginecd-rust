@@ -12,6 +12,24 @@ the reference (`scripts/fetch_reference.sh`), a checkout of pcengine-rust at the
 `Cargo.toml` names, `SYSCARD` (the System Card image), `LIBCD` (the directory of the discs' CHDs)
 and `chdman`.
 
+## 2026-12-07: repinned to pcengine-rust `2dc5e94` (the VDC in its own crate, huc6270-rust)
+
+**The base board** moved from pcengine-rust `81a742b` to `2dc5e94`: the HuC6270 moved to its own
+crate huc6270-rust `c9370fc` with its history (Aubrey 2026-12-07: "extract the HuC6270"),
+re-exported as `pcengine_rust::vdc`; nothing else in the base changed (`scripts/pce_trace.py`, part
+of the cache key, is the same). **The reference is unchanged** (pcenginecd-python `ee2fa66` on
+pcengine-python `4fd534c`), so every case reads from the 2026-12-04 cache: the gate shows the Rust
+side alone. The run was made in a worktree holding that cache and its reference checkouts (the
+main checkout's `external/` still holds the 2026-12-02 ones), with the probe card and synthetic
+discs the gate's scripts made there.
+
+`source ../pcengine-rust/scratch/local-github.env; SYSCARD=... LIBCD=... PCENGINE_RUST=../pcengine-rust
+JOBS=2 nice taskset -c 0-19,21-31 scripts/ladder.sh --faults` (the Super CD-ROM² System v3.0 card,
+SHA-1 `79f5ff55…`), 2026-12-07: check PASS (fmt, clippy, wasm32); `cargo test` 124 tests pass;
+**50 of 50** probe and System Card cases and **6 of 6 discs identical** (3,000 frames each, audio
+included); 48 cases checked by the switch rung; save states 10 unit tests and 5 of 5 runs;
+**72 faults caught, 0 missed**.
+
 ## 2026-12-04: socket 5's `next_due`, repinned to pcengine-rust `81a742b` and pcenginecd-python `ee2fa66`
 
 **The base board** moved from pcengine-rust `d37a0fb` to `81a742b` (`8cd7a58`: socket 5's
