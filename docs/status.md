@@ -12,6 +12,70 @@ the reference (`scripts/fetch_reference.sh`), a checkout of pcengine-rust at the
 `Cargo.toml` names, `SYSCARD` (the System Card image), `LIBCD` (the directory of the discs' CHDs)
 and `chdman`.
 
+## Where it stands (2026-12-22, `e9282cb`)
+
+The Rust transcription of pcenginecd-python, an add-on crate to pcengine-rust. Every check here
+compares it with the Python reference: none is evidence about the hardware, and nothing ran on a
+real console. Main is `e9282cb`, the commit of the last full run, and equals GitHub's main. The
+rows of 2026-12-22 were run that day in a worktree of this commit plus this documentation pass
+(documents only); the others are quoted from the dated sections below and were not rerun.
+
+| Check | Command | Count | Commit, date |
+| --- | --- | --- | --- |
+| Unit tests and the README's example | `cargo test --release` | 124 pass (122 tests and the 2 documentation examples; the README's is the new one) | `e9282cb` + this pass, 2026-12-22, rustc 1.93.1 |
+| The README's example on a real card and disc | the example as `src/main.rs` of a scratch crate, on the Super CD-ROM² System v3.0 card (read in place) and the cue/BIN of Insanity (USA) (Unl) | exit 0 in under a second; `frame.ppm`, 341 x 242, is byte for byte the picture pcenginecd-python's README example wrote at `d554885` on the same inputs, 60 frames | `e9282cb` + this pass, 2026-12-22 |
+| Format, lint, the wasm32 library | `scripts/check.sh` | PASS | `e9282cb`, 2026-12-07 |
+| Lockstep with the reference | `scripts/ladder.sh --faults`, rungs 2 to 5 | 56 of 56 cases identical: 50 probe and System Card cases, 6 discs of 3,000 frames with audio | `e9282cb`, 2026-12-07 |
+| Every switch changes the trace | rung 3 | 48 cases checked | `e9282cb`, 2026-12-07 |
+| Save states | rung 6 | 10 unit tests; 5 of 5 runs | `e9282cb`, 2026-12-07 |
+| Seeded faults | rung 7 | 72 caught, 0 missed | `e9282cb`, 2026-12-07 |
+| Continuous integration on GitHub | `.github/workflows/ci.yml`: fmt, clippy, `cargo test`, wasm32 | success | `e9282cb`, run of 2026-12-08 |
+
+The last disc results are the six discs of rung 5 (Ryuuko no Ken, Mad Stalker and Ginga Fukei
+Densetsu Sapphire with the Arcade Card, and three more: [ladder.md](ladder.md)), 6 of 6
+identical to the reference on 2026-12-07. No collection of discs has been run.
+
+**Not rerun on 2026-12-22, and why that is safe.** The ladder takes hours and needs the six
+discs. `git diff e9282cb docs-2026-12-22 --stat` is Markdown files only; the one of them that
+is compiled is the README (its example is a documentation test, which `cargo test` ran above).
+The speed table in [manual.md](manual.md) is from the build (2026-11-12 or 13, undated there,
+before the base board's later changes): not remeasured, so read it as scale only.
+
+### Upstream and downstream
+
+| What | Commit | Read from |
+| --- | --- | --- |
+| pcengine-rust, the base board (and through it huc6280-rust, huc6270-rust) | `2dc5e94` | `Cargo.toml` |
+| pcenginecd-python, the reference | `ee2fa66` | `scripts/fetch_reference.sh` |
+| pcengine-python, huc6280-python, 6502-python, what the reference runs on in the gate | `4fd534c`, `03d1247`, `58d6d32` | `scripts/fetch_reference.sh` |
+| play-pce, the browser player, depends on this crate at | `8209126` | its manifest |
+
+**Waiting to travel.** pcenginecd-python's main is `d554885`. Since `ee2fa66` it gained CHD
+reading (`14f0af8`, 2026-12-07) and two repins of its base board (to the video chip in its own
+core; its record says no output changed). This crate does not read CHDs on main: the local
+branch `chd` does. The gate's pcengine-python pin (`4fd534c`) is behind the reference's own
+(`b1e02a0`), and pcengine-rust's main has moved past `2dc5e94`: a repin with a full ladder run
+is owed when those are wanted. play-pce's pin is three commits behind main (`188ec73`,
+`f70879c`, `e9282cb`).
+
+### Branches
+
+`main`; `docs-2026-12-22` (this documentation pass, local); `chd` (local, two commits on
+`f70879c`, so before the repin `e9282cb`: `126d1e3`, a CHD read in place through chd-rust, `Disc::from_chd_path`; `e52bf57`,
+its status note recording rung 5's six discs read from their CHDs, 6 of 6 identical). Not
+merged: it is not described further here because it is not on main.
+
+### Owed
+
+- The `chd` branch: merge or record why not (chd-rust would have to be public for a reader).
+- The repins above, with a ladder run.
+- Comments that point at README sections which moved to [manual.md](manual.md) on 2026-12-22:
+  `scripts/ladder.sh` line 3 (README "How it is proven") and `.github/workflows/ci.yml` line 6
+  ("runs by hand (README)"). Still true in substance; a code pass should repoint them.
+- `scripts/fetch_reference.sh`'s header still says two reference commits "are local until"
+  pushed; both are on GitHub.
+- The subchannel Q stream waits for the reference.
+
 ## 2026-12-07: repinned to pcengine-rust `2dc5e94` (the VDC in its own crate, huc6270-rust)
 
 **The base board** moved from pcengine-rust `81a742b` to `2dc5e94`: the HuC6270 moved to its own
