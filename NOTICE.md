@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Third-party notices
 
 pcenginecd-rust is MIT licensed (LICENSE). It is transcribed from pcenginecd-python, which is ours and

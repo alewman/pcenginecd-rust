@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Notes on the reference
 
 Nothing found was ever a divergence: this crate did what pcenginecd-python

@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # The ladder in detail
 
-The README has the results table and the commands; this is how each rung is built and what its
-cases are. The figures are those of the runs recorded at the commits that added them (2026-11-12,
+[manual.md](manual.md) has the results table and the commands (they were the README's until
+2026-12-22) and [status.md](status.md) the current counts; this is how each rung is built and
+what its cases are. The figures are those of the runs recorded at the commits that added them (2026-11-12,
 Linux x86_64, rustc 1.93.1, the reference on PyPy 7.3.20 with `PYPY_GC_NURSERY=1M`).
 
 ## The gate

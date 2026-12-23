@@ -1,10 +1,12 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Handoff brief: pcenginecd-rust
 
 > **History.** This is the brief the crate was built from on 2026-11-12, kept as written, with
 > "What was built" appended by the session that built it. Its instructions (the rules on
 > processes, commits, "do not push") were for that session and are history; paths under
 > `/data/emu/` and `~/.local/opt/` are the author's machine (read them as "your checkout", "your ROM
-> directory" and "your PyPy"). The README is the current account.
+> directory" and "your PyPy"). The current account is [status.md](status.md) and the README
+> (noted 2026-12-22).
 
 ## The request
 

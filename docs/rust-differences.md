@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Where Rust forced a difference
 
 Each module's header says so; together:
